@@ -21,6 +21,7 @@ class SkinController extends Controller
      */
     public function store(SkinRequest $request)
     {
+        $this->authorize('create', Skin::class);
          $skin = Skin::create($request->validated());
          return response()->json($skin, 201);
     }
@@ -40,7 +41,7 @@ class SkinController extends Controller
     {
         $skin = Skin::findOrFail($id);
         $skin->update($request->validated());
-        return response()->json($skin);
+        return response()->json($skin,);
     }
 
     /**
